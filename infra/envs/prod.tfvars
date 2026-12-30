@@ -1,0 +1,13 @@
+environment          = "prod"
+region               = "us-east-1"
+log_retention_days   = 30
+stream_mode          = "ON_DEMAND"
+stats_retention_days = 730
+enable_pitr          = true
+deletion_protection  = true
+api_throttling_rate  = 200
+api_throttling_burst = 400
+# alarm_email  = "oncall@example.com"
+# jwt_issuer   = "https://your-idp.example.com/"
+# jwt_audience = ["shortener-api"]
+# base_url     = "https://sho.example.com"

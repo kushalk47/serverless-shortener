@@ -1,0 +1,13 @@
+environment          = "dev"
+region               = "us-east-1"
+log_retention_days   = 7
+stream_mode          = "PROVISIONED"
+stream_shard_count   = 1
+stats_retention_days = 90
+enable_pitr          = false
+deletion_protection  = false
+api_throttling_rate  = 20
+api_throttling_burst = 40
+# alarm_email = "you@example.com"
+# jwt_issuer  = "https://your-idp.example.com/"
+# jwt_audience = ["shortener-api"]

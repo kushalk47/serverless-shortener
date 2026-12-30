@@ -1,0 +1,15 @@
+# Example remote state for shared use. Copy to backend.tf and fill in the names,
+# or pass them at init time:
+#   terraform init -backend-config="bucket=..." -backend-config="key=shortener/prod.tfstate" ...
+#
+# The bucket and lock table are created once, out of band (they cannot manage themselves).
+#
+# terraform {
+#   backend "s3" {
+#     bucket         = "my-org-terraform-state"
+#     key            = "serverless-shortener/dev/terraform.tfstate" # one key per environment
+#     region         = "us-east-1"
+#     encrypt        = true
+#     dynamodb_table = "terraform-locks" # partition key: LockID (String)
+#   }
+# }

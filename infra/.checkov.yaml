@@ -1,0 +1,18 @@
+# Run: checkov --config-file infra/.checkov.yaml
+directory:
+  - infra
+framework:
+  - terraform
+quiet: true
+skip-check:
+  # Each skip is a deliberate trade-off for a small public-facing service:
+  - CKV_AWS_117  # Lambdas are not in a VPC: they only call AWS public endpoints and a VPC adds NAT cost
+  - CKV_AWS_116  # no Lambda DLQ: API-invoked functions are synchronous; stream failures go to the SQS on-failure destination
+  - CKV_AWS_173  # env vars hold table/stream names only, no secrets
+  - CKV_AWS_272  # code signing not set up for a demo pipeline
+  - CKV_AWS_115  # reserved concurrency is optional here, API throttling is the limiter
+  - CKV_AWS_50   # X-Ray tracing not enabled, structured logs and metrics cover this scope
+  - CKV_AWS_158  # CloudWatch log groups use the default service encryption
+  - CKV_AWS_149  # SNS topic uses default encryption
+  - CKV_AWS_27   # SQS DLQ uses SQS-managed SSE
+  - CKV_AWS_119  # DynamoDB uses AWS-managed KMS key
