@@ -1,0 +1,24 @@
+# build output
+/dist/
+/bin/
+*.zip
+coverage.out
+
+# terraform / opentofu
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+override.tf
+override.tf.json
+*.auto.tfvars
+secrets.tfvars
+
+# local
+.env
+.DS_Store
+.idea/
+.vscode/
+RESUME_FACTS.md
