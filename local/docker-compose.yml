@@ -1,0 +1,14 @@
+# Local AWS for development. Not run in CI and not required for the unit tests.
+#   docker compose -f local/docker-compose.yml up -d
+#   ./local/deploy.sh        # builds the zips and wires lambdas + API
+services:
+  localstack:
+    image: localstack/localstack:3
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: dynamodb,kinesis,lambda,apigateway,iam,logs,sqs
+      DEBUG: "0"
+    volumes:
+      - ./init:/etc/localstack/init/ready.d:ro
+      - /var/run/docker.sock:/var/run/docker.sock
