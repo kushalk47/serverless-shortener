@@ -1,4 +1,3 @@
-data "aws_region" "current" {}
 
 locals {
   use_jwt = var.jwt_issuer != ""
